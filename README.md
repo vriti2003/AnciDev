@@ -5,8 +5,52 @@ AnciDev: A Dataset for High-Accuracy Handwritten Text Recognition of Ancient Dev
 
 ## Dataset Link : [Google Drive Link](https://drive.google.com/drive/folders/1wOqHgSUPieIoBwQ1ACn6ixpOxBuVo3T6?usp=sharing)
 
+## Overview
+
+AnciDev is a handwritten text recognition (HTR) dataset of **3,000 transcribed text lines from 500 pages** of ancient Devanagari manuscripts. This repository contains the [paper](paper.pdf) and the scripts used to build the line-level dataset from page images, fine-tune Tesseract 5 on it, and measure the Character Error Rate (CER) and Word Error Rate (WER) of the resulting model.
+
+## Repository structure
+
+```
+AnciDev/
+├── paper.pdf                          camera-ready paper
+├── requirements.txt                   Python dependencies for all scripts
+└── scripts/
+    ├── Line-Segmentation-Pipeline/    page images → line images + train/val splits
+    └── Train-Tesseract-5/
+        ├── train-scripts/             train/val splits → .lstmf files; TRAIN.md for fine-tuning
+        └── common-utils/              OCR evaluation: CER / WER
+```
+
+## Workflow
+
+```
+page images ─► Line-Segmentation-Pipeline ─► line images + train.txt / val.txt
+                                                         │
+                       Train-Tesseract-5/train-scripts ◄─┘  ─► .lstmf files ─► fine-tuned .traineddata
+                                                                                       │
+                       Train-Tesseract-5/common-utils  ◄───────────────────────────────┘  ─► CER / WER
+```
+
+1. **[Line-Segmentation-Pipeline](scripts/Line-Segmentation-Pipeline/README.md)** segments each page image into line images, pairs every line with its transcription (`line_level_images.py`), and builds reproducible train/val splits (`train_test.py`).
+2. **[train-scripts](scripts/Train-Tesseract-5/train-scripts/README.md)** turns the splits into Tesseract training data (STEP_0C–STEP_3), and [TRAIN.md](scripts/Train-Tesseract-5/train-scripts/TRAIN.md) covers fine-tuning, packaging and validating the model.
+3. **[common-utils](scripts/Train-Tesseract-5/common-utils/README.md)** runs the model on the validation lines, pairs each prediction with its ground truth, and reports corpus-level CER and WER (`calculate_cer_wer.py`).
+
+## Getting started
+
+```bash
+git clone <this repository> && cd AnciDev
+python -m venv .venv && source .venv/bin/activate   # Python 3.10+
+pip install -r requirements.txt
+```
+
+- Download the dataset from the [Google Drive link](https://drive.google.com/drive/folders/1wOqHgSUPieIoBwQ1ACn6ixpOxBuVo3T6?usp=sharing) into `manuscript_dataset/`. `.gitignore` already excludes that folder.
+- The Tesseract stages also need [Tesseract 5](https://tesseract-ocr.github.io/tessdoc/Installation.html) with its training tools (`lstmtraining`, `lstmeval`, `combine_tessdata`).
+- Every script supports `--help`. Each folder's README documents its options, input formats and exit codes.
+
 ## Code Setup
 For training the CNN-RNN and Attention-OCR models, refer [here](https://github.com/ihdia/sanskrit-ocr)
+
 ## Citation
 
 If you use this code or find our work helpful, please cite our paper:
