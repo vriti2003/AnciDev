@@ -3,7 +3,7 @@ AnciDev: A Dataset for High-Accuracy Handwritten Text Recognition of Ancient Dev
 
 [![Paper Status](https://img.shields.io/badge/Paper-Accepted_(_AACL_BHASHA_2026_)-success)](https://aclanthology.org/2025.bhasha-1.8.pdf)
 
-## Dataset Link : [Google Drive Link](https://drive.google.com/drive/folders/1wOqHgSUPieIoBwQ1ACn6ixpOxBuVo3T6?usp=sharing)
+## [![Hugging Face Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Dataset-yellow)](https://huggingface.co/datasets/vriti31/AnciDev)
 
 ## Overview
 
